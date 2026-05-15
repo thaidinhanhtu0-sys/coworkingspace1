@@ -1,0 +1,851 @@
+{
+  "spaces": [
+    {
+      "id": "sp001",
+      "name": "The Hub Hà Nội",
+      "location": "18 Lý Thường Kiệt, Hoàn Kiếm, Hà Nội",
+      "city": "Hà Nội",
+      "pricePerHour": "55000",
+      "pricePerDay": "220000",
+      "capacity": "50",
+      "rating": 0,
+      "reviews": 0,
+      "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+        "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80",
+        "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=80"
+      ],
+      "amenities": [
+        "WiFi tốc độ cao",
+        "Máy chiếu 4K",
+        "Điều hòa",
+        "Cà phê miễn phí",
+        "Lễ tân 24/7"
+      ],
+      "description": "Không gian làm việc hiện đại ngay trung tâm Hoàn Kiếm, view hồ Gươm tuyệt đẹp. Phù hợp cho freelancer, startup và các buổi họp nhóm chuyên nghiệp.",
+      "rooms": [
+        {
+          "id": "r001a",
+          "name": "Bàn cá nhân",
+          "type": "desk",
+          "capacity": 1,
+          "pricePerHour": 55000,
+          "pricePerDay": 220000,
+          "totalRooms": 40,
+          "availableRooms": 3,
+          "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80",
+            "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=80"
+          ],
+          "experience": "Chỗ ngồi linh hoạt, yên tĩnh, phù hợp làm việc cá nhân với wifi ổn định và không gian thoải mái.",
+          "guestReviews": [
+            "Không gian sạch sẽ, đặt phòng nhanh và dễ sử dụng.",
+            "Phòng đúng mô tả, ánh sáng tốt và làm việc rất thoải mái.",
+            "Nhân viên hỗ trợ nhiệt tình, trải nghiệm tổng thể tốt."
+          ],
+          "reviews": [],
+          "ratingCount": 0,
+          "rating": 0
+        },
+        {
+          "id": "r001b",
+          "name": "Phòng họp nhỏ (4 người)",
+          "type": "room",
+          "capacity": 4,
+          "pricePerHour": 150000,
+          "pricePerDay": 600000,
+          "totalRooms": "5",
+          "availableRooms": 5,
+          "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80",
+            "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=80"
+          ],
+          "experience": "Không gian riêng tư, phù hợp cho họp nhóm, trao đổi công việc và gặp khách hàng với đầy đủ tiện nghi cần thiết.",
+          "guestReviews": [
+            "Không gian sạch sẽ, đặt phòng nhanh và dễ sử dụng.",
+            "Phòng đúng mô tả, ánh sáng tốt và làm việc rất thoải mái.",
+            "Nhân viên hỗ trợ nhiệt tình, trải nghiệm tổng thể tốt."
+          ],
+          "reviews": [],
+          "ratingCount": 0,
+          "rating": 0
+        },
+        {
+          "id": "r001c",
+          "name": "Phòng hội nghị (10 người)",
+          "type": "room",
+          "capacity": 10,
+          "pricePerHour": 350000,
+          "pricePerDay": 1400000,
+          "totalRooms": "5",
+          "availableRooms": 5,
+          "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80",
+            "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=80"
+          ],
+          "experience": "Không gian riêng tư, phù hợp cho họp nhóm, trao đổi công việc và gặp khách hàng với đầy đủ tiện nghi cần thiết.",
+          "guestReviews": [
+            "Không gian sạch sẽ, đặt phòng nhanh và dễ sử dụng.",
+            "Phòng đúng mô tả, ánh sáng tốt và làm việc rất thoải mái.",
+            "Nhân viên hỗ trợ nhiệt tình, trải nghiệm tổng thể tốt."
+          ],
+          "reviews": [],
+          "ratingCount": 0,
+          "rating": 0
+        }
+      ],
+      "available": true,
+      "roomCount": "1"
+    },
+    {
+      "id": "sp002",
+      "name": "WorkNest Đà Nẵng",
+      "location": "112 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+      "city": "Đà Nẵng",
+      "pricePerHour": 40000,
+      "pricePerDay": 160000,
+      "capacity": 35,
+      "rating": 0,
+      "reviews": 0,
+      "image": "https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=800&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=800&q=80",
+        "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=800&q=80",
+        "https://images.unsplash.com/photo-1575908539614-ff89490f4a78?w=800&q=80"
+      ],
+      "amenities": [
+        "WiFi tốc độ cao",
+        "View biển",
+        "Phòng họp riêng",
+        "Bãi đỗ xe",
+        "Bếp chung"
+      ],
+      "description": "Coworking space sang trọng nhìn ra bãi biển Mỹ Khê. Môi trường năng động, phù hợp cho digital nomad và doanh nghiệp vừa và nhỏ tại miền Trung.",
+      "rooms": [
+        {
+          "id": "r002a",
+          "name": "Bàn cá nhân",
+          "type": "desk",
+          "capacity": 1,
+          "pricePerHour": 40000,
+          "pricePerDay": 160000,
+          "totalRooms": 5,
+          "availableRooms": 4,
+          "image": "https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=800&q=80",
+            "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=800&q=80",
+            "https://images.unsplash.com/photo-1575908539614-ff89490f4a78?w=800&q=80"
+          ],
+          "experience": "Chỗ ngồi linh hoạt, yên tĩnh, phù hợp làm việc cá nhân với wifi ổn định và không gian thoải mái.",
+          "guestReviews": [
+            "Không gian sạch sẽ, đặt phòng nhanh và dễ sử dụng.",
+            "Phòng đúng mô tả, ánh sáng tốt và làm việc rất thoải mái.",
+            "Nhân viên hỗ trợ nhiệt tình, trải nghiệm tổng thể tốt."
+          ],
+          "reviews": [],
+          "ratingCount": 0,
+          "rating": 0
+        },
+        {
+          "id": "r002b",
+          "name": "Văn phòng riêng (6 người)",
+          "type": "room",
+          "capacity": 6,
+          "pricePerHour": 200000,
+          "pricePerDay": 800000,
+          "totalRooms": 5,
+          "availableRooms": 5,
+          "image": "https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=800&q=80",
+            "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=800&q=80",
+            "https://images.unsplash.com/photo-1575908539614-ff89490f4a78?w=800&q=80"
+          ],
+          "experience": "Không gian riêng tư, phù hợp cho họp nhóm, trao đổi công việc và gặp khách hàng với đầy đủ tiện nghi cần thiết.",
+          "guestReviews": [
+            "Không gian sạch sẽ, đặt phòng nhanh và dễ sử dụng.",
+            "Phòng đúng mô tả, ánh sáng tốt và làm việc rất thoải mái.",
+            "Nhân viên hỗ trợ nhiệt tình, trải nghiệm tổng thể tốt."
+          ],
+          "reviews": [],
+          "ratingCount": 0,
+          "rating": 0
+        },
+        {
+          "id": "r002c",
+          "name": "Phòng họp (10 người)",
+          "type": "room",
+          "capacity": 10,
+          "pricePerHour": 280000,
+          "pricePerDay": 1100000,
+          "totalRooms": 5,
+          "availableRooms": 5,
+          "image": "https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=800&q=80",
+            "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=800&q=80",
+            "https://images.unsplash.com/photo-1575908539614-ff89490f4a78?w=800&q=80"
+          ],
+          "experience": "Không gian riêng tư, phù hợp cho họp nhóm, trao đổi công việc và gặp khách hàng với đầy đủ tiện nghi cần thiết.",
+          "guestReviews": [
+            "Không gian sạch sẽ, đặt phòng nhanh và dễ sử dụng.",
+            "Phòng đúng mô tả, ánh sáng tốt và làm việc rất thoải mái.",
+            "Nhân viên hỗ trợ nhiệt tình, trải nghiệm tổng thể tốt."
+          ],
+          "reviews": [],
+          "ratingCount": 0,
+          "rating": 0
+        }
+      ],
+      "available": true
+    },
+    {
+      "id": "sp003",
+      "name": "Creative Hub Huế",
+      "location": "22 Lê Lợi, Phú Hội, TP. Huế, Thừa Thiên Huế",
+      "city": "Huế",
+      "pricePerHour": 30000,
+      "pricePerDay": 120000,
+      "capacity": 20,
+      "rating": 0,
+      "reviews": 0,
+      "image": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=80",
+        "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80",
+        "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80"
+      ],
+      "amenities": [
+        "WiFi",
+        "Điều hòa",
+        "Máy in",
+        "Tủ khóa cá nhân",
+        "Sân vườn thư giãn"
+      ],
+      "description": "Không gian sáng tạo mang đậm hồn văn hóa Cố đô. Thiết kế kết hợp kiến trúc cổ truyền và hiện đại, lý tưởng cho nghệ sĩ, nhà thiết kế và content creator.",
+      "rooms": [
+        {
+          "id": "r003a",
+          "name": "Bàn cá nhân",
+          "type": "desk",
+          "capacity": 1,
+          "pricePerHour": 30000,
+          "pricePerDay": 120000,
+          "totalRooms": 5,
+          "availableRooms": 5,
+          "image": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=80",
+            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80",
+            "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80"
+          ],
+          "experience": "Chỗ ngồi linh hoạt, yên tĩnh, phù hợp làm việc cá nhân với wifi ổn định và không gian thoải mái.",
+          "guestReviews": [
+            "Không gian sạch sẽ, đặt phòng nhanh và dễ sử dụng.",
+            "Phòng đúng mô tả, ánh sáng tốt và làm việc rất thoải mái.",
+            "Nhân viên hỗ trợ nhiệt tình, trải nghiệm tổng thể tốt."
+          ],
+          "reviews": [],
+          "ratingCount": 0,
+          "rating": 0
+        },
+        {
+          "id": "r003b",
+          "name": "Phòng sáng tạo (4 người)",
+          "type": "room",
+          "capacity": 4,
+          "pricePerHour": 100000,
+          "pricePerDay": 400000,
+          "totalRooms": 5,
+          "availableRooms": 5,
+          "image": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=80",
+            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80",
+            "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80"
+          ],
+          "experience": "Không gian riêng tư, phù hợp cho họp nhóm, trao đổi công việc và gặp khách hàng với đầy đủ tiện nghi cần thiết.",
+          "guestReviews": [
+            "Không gian sạch sẽ, đặt phòng nhanh và dễ sử dụng.",
+            "Phòng đúng mô tả, ánh sáng tốt và làm việc rất thoải mái.",
+            "Nhân viên hỗ trợ nhiệt tình, trải nghiệm tổng thể tốt."
+          ],
+          "reviews": [],
+          "ratingCount": 0,
+          "rating": 0
+        },
+        {
+          "id": "r003c",
+          "name": "Studio nhiếp ảnh",
+          "type": "room",
+          "capacity": 5,
+          "pricePerHour": 180000,
+          "pricePerDay": 700000,
+          "totalRooms": 5,
+          "availableRooms": 5,
+          "image": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=80",
+            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80",
+            "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80"
+          ],
+          "experience": "Không gian riêng tư, phù hợp cho họp nhóm, trao đổi công việc và gặp khách hàng với đầy đủ tiện nghi cần thiết.",
+          "guestReviews": [
+            "Không gian sạch sẽ, đặt phòng nhanh và dễ sử dụng.",
+            "Phòng đúng mô tả, ánh sáng tốt và làm việc rất thoải mái.",
+            "Nhân viên hỗ trợ nhiệt tình, trải nghiệm tổng thể tốt."
+          ],
+          "reviews": [],
+          "ratingCount": 0,
+          "rating": 0
+        }
+      ],
+      "available": true
+    },
+    {
+      "id": "sp004",
+      "name": "Pro Office Hồ Chí Minh",
+      "location": "68 Lê Thánh Tôn, Bến Nghé, Quận 1, TP.HCM",
+      "city": "TP. Hồ Chí Minh",
+      "pricePerHour": 65000,
+      "pricePerDay": 260000,
+      "capacity": 80,
+      "rating": 0,
+      "reviews": 0,
+      "image": "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80",
+        "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+        "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=800&q=80"
+      ],
+      "amenities": [
+        "WiFi 10Gbps",
+        "8 Phòng họp",
+        "Sân thượng view thành phố",
+        "Nhà hàng",
+        "Gym & Yoga"
+      ],
+      "description": "Tổ hợp văn phòng đẳng cấp 5 sao tại trung tâm tài chính Quận 1. Chuẩn doanh nghiệp quốc tế với đầy đủ tiện ích cao cấp cho cả startup lẫn tập đoàn lớn.",
+      "rooms": [
+        {
+          "id": "r004a",
+          "name": "Bàn cá nhân",
+          "type": "desk",
+          "capacity": 1,
+          "pricePerHour": 65000,
+          "pricePerDay": 260000,
+          "totalRooms": 5,
+          "availableRooms": 5,
+          "image": "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80",
+            "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+            "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=800&q=80"
+          ],
+          "experience": "Chỗ ngồi linh hoạt, yên tĩnh, phù hợp làm việc cá nhân với wifi ổn định và không gian thoải mái.",
+          "guestReviews": [
+            "Không gian sạch sẽ, đặt phòng nhanh và dễ sử dụng.",
+            "Phòng đúng mô tả, ánh sáng tốt và làm việc rất thoải mái.",
+            "Nhân viên hỗ trợ nhiệt tình, trải nghiệm tổng thể tốt."
+          ],
+          "reviews": [],
+          "ratingCount": 0,
+          "rating": 0
+        },
+        {
+          "id": "r004b",
+          "name": "Phòng họp Executive (8 người)",
+          "type": "room",
+          "capacity": 8,
+          "pricePerHour": 280000,
+          "pricePerDay": 1100000,
+          "totalRooms": 5,
+          "availableRooms": 5,
+          "image": "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80",
+            "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+            "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=800&q=80"
+          ],
+          "experience": "Không gian riêng tư, phù hợp cho họp nhóm, trao đổi công việc và gặp khách hàng với đầy đủ tiện nghi cần thiết.",
+          "guestReviews": [
+            "Không gian sạch sẽ, đặt phòng nhanh và dễ sử dụng.",
+            "Phòng đúng mô tả, ánh sáng tốt và làm việc rất thoải mái.",
+            "Nhân viên hỗ trợ nhiệt tình, trải nghiệm tổng thể tốt."
+          ],
+          "reviews": [],
+          "ratingCount": 0,
+          "rating": 0
+        },
+        {
+          "id": "r004c",
+          "name": "Phòng hội thảo (30 người)",
+          "type": "room",
+          "capacity": 30,
+          "pricePerHour": 800000,
+          "pricePerDay": 3200000,
+          "totalRooms": 5,
+          "availableRooms": 5,
+          "image": "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80",
+            "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+            "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=800&q=80"
+          ],
+          "experience": "Không gian riêng tư, phù hợp cho họp nhóm, trao đổi công việc và gặp khách hàng với đầy đủ tiện nghi cần thiết.",
+          "guestReviews": [
+            "Không gian sạch sẽ, đặt phòng nhanh và dễ sử dụng.",
+            "Phòng đúng mô tả, ánh sáng tốt và làm việc rất thoải mái.",
+            "Nhân viên hỗ trợ nhiệt tình, trải nghiệm tổng thể tốt."
+          ],
+          "reviews": [],
+          "ratingCount": 0,
+          "rating": 0
+        },
+        {
+          "id": "r004d",
+          "name": "Văn phòng riêng tư (10 người)",
+          "type": "room",
+          "capacity": 10,
+          "pricePerHour": 400000,
+          "pricePerDay": 1600000,
+          "totalRooms": 5,
+          "availableRooms": 5,
+          "image": "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80",
+            "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+            "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=800&q=80"
+          ],
+          "experience": "Không gian riêng tư, phù hợp cho họp nhóm, trao đổi công việc và gặp khách hàng với đầy đủ tiện nghi cần thiết.",
+          "guestReviews": [
+            "Không gian sạch sẽ, đặt phòng nhanh và dễ sử dụng.",
+            "Phòng đúng mô tả, ánh sáng tốt và làm việc rất thoải mái.",
+            "Nhân viên hỗ trợ nhiệt tình, trải nghiệm tổng thể tốt."
+          ],
+          "reviews": [],
+          "ratingCount": 0,
+          "rating": 0
+        }
+      ],
+      "available": true
+    },
+    {
+      "id": "sp005",
+      "name": "Mekong Work Cần Thơ",
+      "location": "45 Hai Bà Trưng, Tân An, Ninh Kiều, Cần Thơ",
+      "city": "Cần Thơ",
+      "pricePerHour": 28000,
+      "pricePerDay": 110000,
+      "capacity": 25,
+      "rating": 0,
+      "reviews": 0,
+      "image": "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=800&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=800&q=80",
+        "https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=800&q=80",
+        "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=80"
+      ],
+      "amenities": [
+        "WiFi",
+        "View sông Hậu",
+        "Điều hòa",
+        "Bãi đỗ xe rộng",
+        "Cà phê & trà"
+      ],
+      "description": "Không gian coworking đầu tiên tại Cần Thơ với tầm nhìn tuyệt đẹp ra sông Hậu. Giá cả phải chăng, môi trường thân thiện cho cộng đồng doanh nhân miền Tây.",
+      "rooms": [
+        {
+          "id": "r005a",
+          "name": "Bàn cá nhân",
+          "type": "desk",
+          "capacity": 1,
+          "pricePerHour": 28000,
+          "pricePerDay": 110000,
+          "totalRooms": 5,
+          "availableRooms": 4,
+          "image": "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=800&q=80",
+            "https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=800&q=80",
+            "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=80"
+          ],
+          "experience": "Chỗ ngồi linh hoạt, yên tĩnh, phù hợp làm việc cá nhân với wifi ổn định và không gian thoải mái.",
+          "guestReviews": [
+            "Không gian sạch sẽ, đặt phòng nhanh và dễ sử dụng.",
+            "Phòng đúng mô tả, ánh sáng tốt và làm việc rất thoải mái.",
+            "Nhân viên hỗ trợ nhiệt tình, trải nghiệm tổng thể tốt."
+          ],
+          "reviews": [],
+          "ratingCount": 0,
+          "rating": 0
+        },
+        {
+          "id": "r005b",
+          "name": "Góc nhóm nhỏ (4 người)",
+          "type": "room",
+          "capacity": 4,
+          "pricePerHour": 90000,
+          "pricePerDay": 360000,
+          "totalRooms": 5,
+          "availableRooms": 5,
+          "image": "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=800&q=80",
+            "https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=800&q=80",
+            "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=80"
+          ],
+          "experience": "Không gian riêng tư, phù hợp cho họp nhóm, trao đổi công việc và gặp khách hàng với đầy đủ tiện nghi cần thiết.",
+          "guestReviews": [
+            "Không gian sạch sẽ, đặt phòng nhanh và dễ sử dụng.",
+            "Phòng đúng mô tả, ánh sáng tốt và làm việc rất thoải mái.",
+            "Nhân viên hỗ trợ nhiệt tình, trải nghiệm tổng thể tốt."
+          ],
+          "reviews": [],
+          "ratingCount": 0,
+          "rating": 0
+        },
+        {
+          "id": "r005c",
+          "name": "Phòng đào tạo (20 người)",
+          "type": "room",
+          "capacity": 20,
+          "pricePerHour": 250000,
+          "pricePerDay": 1000000,
+          "totalRooms": 5,
+          "availableRooms": 5,
+          "image": "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1556761175-4b46a572b786?w=800&q=80",
+            "https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=800&q=80",
+            "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=80"
+          ],
+          "experience": "Không gian riêng tư, phù hợp cho họp nhóm, trao đổi công việc và gặp khách hàng với đầy đủ tiện nghi cần thiết.",
+          "guestReviews": [
+            "Không gian sạch sẽ, đặt phòng nhanh và dễ sử dụng.",
+            "Phòng đúng mô tả, ánh sáng tốt và làm việc rất thoải mái.",
+            "Nhân viên hỗ trợ nhiệt tình, trải nghiệm tổng thể tốt."
+          ],
+          "reviews": [],
+          "ratingCount": 0,
+          "rating": 0
+        }
+      ],
+      "available": true
+    },
+    {
+      "id": "sp006",
+      "name": "TechHub Hải Phòng",
+      "location": "36 Đinh Tiên Hoàng, Hồng Bàng, Hải Phòng",
+      "city": "Hải Phòng",
+      "pricePerHour": 35000,
+      "pricePerDay": 140000,
+      "capacity": 40,
+      "rating": 0,
+      "reviews": 0,
+      "image": "https://images.unsplash.com/photo-1575908539614-ff89490f4a78?w=800&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1575908539614-ff89490f4a78?w=800&q=80",
+        "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80",
+        "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80"
+      ],
+      "amenities": [
+        "WiFi tốc độ cao",
+        "Lab máy tính",
+        "Phòng họp",
+        "3D Printer",
+        "Khu vực nghỉ ngơi"
+      ],
+      "description": "Trung tâm công nghệ và đổi mới sáng tạo tại thành phố Cảng. Hỗ trợ đặc biệt cho các startup công nghệ, lập trình viên và nhà phát triển phần mềm khu vực phía Bắc.",
+      "rooms": [
+        {
+          "id": "r006a",
+          "name": "Bàn cá nhân",
+          "type": "desk",
+          "capacity": 1,
+          "pricePerHour": 35000,
+          "pricePerDay": 140000,
+          "totalRooms": 5,
+          "availableRooms": 5,
+          "image": "https://images.unsplash.com/photo-1575908539614-ff89490f4a78?w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1575908539614-ff89490f4a78?w=800&q=80",
+            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80",
+            "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80"
+          ],
+          "experience": "Chỗ ngồi linh hoạt, yên tĩnh, phù hợp làm việc cá nhân với wifi ổn định và không gian thoải mái.",
+          "guestReviews": [
+            "Không gian sạch sẽ, đặt phòng nhanh và dễ sử dụng.",
+            "Phòng đúng mô tả, ánh sáng tốt và làm việc rất thoải mái.",
+            "Nhân viên hỗ trợ nhiệt tình, trải nghiệm tổng thể tốt."
+          ],
+          "reviews": [],
+          "ratingCount": 0,
+          "rating": 0
+        },
+        {
+          "id": "r006b",
+          "name": "Phòng dev team (6 người)",
+          "type": "room",
+          "capacity": 6,
+          "pricePerHour": 180000,
+          "pricePerDay": 720000,
+          "totalRooms": 5,
+          "availableRooms": 5,
+          "image": "https://images.unsplash.com/photo-1575908539614-ff89490f4a78?w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1575908539614-ff89490f4a78?w=800&q=80",
+            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80",
+            "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80"
+          ],
+          "experience": "Không gian riêng tư, phù hợp cho họp nhóm, trao đổi công việc và gặp khách hàng với đầy đủ tiện nghi cần thiết.",
+          "guestReviews": [
+            "Không gian sạch sẽ, đặt phòng nhanh và dễ sử dụng.",
+            "Phòng đúng mô tả, ánh sáng tốt và làm việc rất thoải mái.",
+            "Nhân viên hỗ trợ nhiệt tình, trải nghiệm tổng thể tốt."
+          ],
+          "reviews": [],
+          "ratingCount": 0,
+          "rating": 0
+        },
+        {
+          "id": "r006c",
+          "name": "Lab máy tính (12 người)",
+          "type": "room",
+          "capacity": 12,
+          "pricePerHour": 320000,
+          "pricePerDay": 1280000,
+          "totalRooms": 5,
+          "availableRooms": 5,
+          "image": "https://images.unsplash.com/photo-1575908539614-ff89490f4a78?w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1575908539614-ff89490f4a78?w=800&q=80",
+            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80",
+            "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80"
+          ],
+          "experience": "Không gian riêng tư, phù hợp cho họp nhóm, trao đổi công việc và gặp khách hàng với đầy đủ tiện nghi cần thiết.",
+          "guestReviews": [
+            "Không gian sạch sẽ, đặt phòng nhanh và dễ sử dụng.",
+            "Phòng đúng mô tả, ánh sáng tốt và làm việc rất thoải mái.",
+            "Nhân viên hỗ trợ nhiệt tình, trải nghiệm tổng thể tốt."
+          ],
+          "reviews": [],
+          "ratingCount": 0,
+          "rating": 0
+        }
+      ],
+      "available": true
+    },
+    {
+      "id": "sp7f5d79",
+      "name": "Work Space",
+      "location": "79 Hồ Tùng Mậu, Mai Dịch, Hà Nội",
+      "pricePerHour": 500000,
+      "pricePerDay": 50000000,
+      "capacity": 100,
+      "rating": 0,
+      "reviews": 0,
+      "image": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800&q=80",
+        "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+        "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80"
+      ],
+      "amenities": [
+        "WiFi tốc độ cao",
+        "Phòng họp",
+        "Điều hòa"
+      ],
+      "description": "",
+      "rooms": [
+        {
+          "id": "r7f5d79a",
+          "name": "Bàn cá nhân",
+          "type": "desk",
+          "capacity": 1,
+          "pricePerHour": 500000,
+          "pricePerDay": 50000000,
+          "totalRooms": 5,
+          "availableRooms": 5,
+          "image": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800&q=80",
+          "images": [
+            "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800&q=80",
+            "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+            "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80"
+          ],
+          "experience": "Chỗ ngồi linh hoạt, yên tĩnh, phù hợp làm việc cá nhân với wifi ổn định và không gian thoải mái.",
+          "guestReviews": [
+            "Không gian sạch sẽ, đặt phòng nhanh và dễ sử dụng.",
+            "Phòng đúng mô tả, ánh sáng tốt và làm việc rất thoải mái.",
+            "Nhân viên hỗ trợ nhiệt tình, trải nghiệm tổng thể tốt."
+          ],
+          "reviews": [],
+          "ratingCount": 0,
+          "rating": 0
+        }
+      ],
+      "available": true,
+      "createdAt": "2026-05-14T08:01:23.708Z"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "BK40690474",
+      "spaceId": "sp001",
+      "spaceName": "The Hub Hà Nội",
+      "spaceLocation": "18 Lý Thường Kiệt, Hoàn Kiếm, Hà Nội",
+      "spaceImage": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+      "userName": "thái đình anh tú",
+      "email": "thaidinhanhtu123@gmail.com",
+      "phone": "0843062006",
+      "date": "2026-05-15",
+      "timeSlot": "15:00-17:00",
+      "numPeople": 5,
+      "bookingType": "hourly",
+      "totalPrice": 110000,
+      "status": "confirmed",
+      "createdAt": "2026-05-08T11:44:50.474Z"
+    },
+    {
+      "id": "BK46694572",
+      "spaceId": "sp002",
+      "spaceName": "WorkNest Đà Nẵng",
+      "spaceLocation": "112 Nguyễn Văn Linh, Hải Châu, Đà Nẵng",
+      "spaceImage": "https://images.unsplash.com/photo-1572025442646-866d16c84a54?w=800&q=80",
+      "userName": "Tú",
+      "email": "Thaidinhtu30062006@gmail.com",
+      "phone": "0843062006",
+      "date": "2026-05-09",
+      "timeSlot": "13:00-15:00",
+      "numPeople": 4,
+      "bookingType": "hourly",
+      "totalPrice": 80000,
+      "status": "confirmed",
+      "createdAt": "2026-05-09T17:11:34.572Z"
+    },
+    {
+      "id": "BK49331537",
+      "spaceId": "sp001",
+      "roomId": "r001a",
+      "roomName": "Bàn cá nhân",
+      "spaceName": "The Hub Hà Nội",
+      "spaceLocation": "18 Lý Thường Kiệt, Hoàn Kiếm, Hà Nội",
+      "spaceImage": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+      "userName": "Nguyễn Văn A",
+      "email": "nguyenvana@gmail.com",
+      "phone": "0354862891",
+      "date": "2026-05-14",
+      "timeSlot": "08:00-10:00",
+      "numPeople": 1,
+      "bookingType": "hourly",
+      "note": "",
+      "totalPrice": 110000,
+      "status": "cancelled",
+      "createdAt": "2026-05-14T09:02:11.537Z",
+      "cancelledAt": "2026-05-14T12:39:44.839Z"
+    },
+    {
+      "id": "BK59829821",
+      "spaceId": "sp001",
+      "roomId": "r001a",
+      "roomName": "Bàn cá nhân",
+      "spaceName": "The Hub Hà Nội",
+      "spaceLocation": "18 Lý Thường Kiệt, Hoàn Kiếm, Hà Nội",
+      "spaceImage": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+      "userName": "Admin Hệ Thống",
+      "email": "admin@cowork.vn",
+      "phone": "0513548921",
+      "date": "2026-05-14",
+      "timeSlot": "08:00-12:00",
+      "numPeople": 1,
+      "bookingType": "hourly",
+      "note": "",
+      "totalPrice": 220000,
+      "status": "confirmed",
+      "createdAt": "2026-05-14T11:57:09.821Z"
+    },
+    {
+      "id": "BK61245066",
+      "spaceId": "sp001",
+      "roomId": "r001a",
+      "roomName": "Bàn cá nhân",
+      "spaceName": "The Hub Hà Nội",
+      "spaceLocation": "18 Lý Thường Kiệt, Hoàn Kiếm, Hà Nội",
+      "spaceImage": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+      "userName": "Admin Hệ Thống",
+      "email": "admin@cowork.vn",
+      "phone": "0548563295",
+      "date": "2026-05-16",
+      "timeSlot": "08:00-10:00",
+      "numPeople": 1,
+      "bookingType": "hourly",
+      "note": "",
+      "totalPrice": 110000,
+      "status": "confirmed",
+      "createdAt": "2026-05-14T12:20:45.066Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "u001",
+      "name": "Admin Hệ Thống",
+      "email": "admin@cowork.vn",
+      "password": "admin123",
+      "role": "admin",
+      "createdAt": "2024-01-01"
+    },
+    {
+      "id": "u408f2a",
+      "name": "thái đình anh tú",
+      "email": "thaidinhanhtu123@gmail.com",
+      "password": "30062006",
+      "phone": "0843062006",
+      "role": "user",
+      "createdAt": "2026-05-08T11:44:03.930Z"
+    },
+    {
+      "id": "ud2baae",
+      "name": "admin@cowork.vn",
+      "email": "haiii@icloud.com",
+      "password": "admin123",
+      "phone": "0843062006",
+      "role": "user",
+      "createdAt": "2026-05-09T17:07:38.565Z"
+    },
+    {
+      "id": "u5977af",
+      "name": "admin@cowork.vn",
+      "email": "hoaitai5@cloud.com",
+      "password": "Tu30062006",
+      "phone": "",
+      "role": "user",
+      "createdAt": "2026-05-09T17:09:29.868Z"
+    },
+    {
+      "id": "u1f9c57",
+      "name": "Tú",
+      "email": "Thaidinhtu30062006@gmail.com",
+      "password": "admin123",
+      "phone": "0843062006",
+      "role": "user",
+      "createdAt": "2026-05-09T17:11:16.612Z"
+    },
+    {
+      "id": "uc5ab8e",
+      "name": "Nguyễn Văn A",
+      "email": "nguyenvana@gmail.com",
+      "password": "nguyenvana",
+      "phone": "0354862891",
+      "role": "user",
+      "createdAt": "2026-05-14T09:01:36.745Z"
+    }
+  ]
+}

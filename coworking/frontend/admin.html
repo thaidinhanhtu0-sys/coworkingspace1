@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - CoWork Vietnam</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="nav-logo"><div class="dot"></div>Co<span>Work</span> <span style="font-size:0.7rem;background:var(--brand);color:white;padding:2px 7px;border-radius:4px;margin-left:4px;font-family:'DM Sans',sans-serif">ADMIN</span></a>
+  <div class="nav-actions">
+    <div id="nav-user-info" style="display:flex;align-items:center;gap:8px"></div>
+    <button class="btn btn-ghost btn-sm" onclick="auth.logout();window.location.href='index.html'">Đăng xuất</button>
+  </div>
+</nav>
+
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-nav">
+      <h4>TỔNG QUAN</h4>
+      <a class="active" onclick="showAdminPage('dashboard',this)">📊 Dashboard</a>
+      <h4>QUẢN LÝ</h4>
+      <a onclick="showAdminPage('spaces',this)">🏢 Không gian</a>
+      <a onclick="showAdminPage('bookings',this)">📅 Đặt phòng</a>
+      <a onclick="showAdminPage('users',this)">👥 Tài khoản</a>
+      <h4>HỆ THỐNG</h4>
+      <a href="index.html">🌐 Xem trang web</a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="admin-main">
+
+    <!-- DASHBOARD -->
+    <div class="admin-page active" id="page-dashboard">
+      <div class="admin-header">
+        <h2>📊 Tổng quan hệ thống</h2>
+        <p>Thống kê và báo cáo hoạt động</p>
+      </div>
+      <div class="kpi-grid" id="kpi-grid">
+        <div class="kpi-card"><div class="kpi-icon">🏢</div><div class="kpi-label">Không gian</div><div class="kpi-value" id="kpi-spaces">-</div></div>
+        <div class="kpi-card"><div class="kpi-icon">📅</div><div class="kpi-label">Tổng đặt phòng</div><div class="kpi-value" id="kpi-bookings">-</div></div>
+        <div class="kpi-card"><div class="kpi-icon">✅</div><div class="kpi-label">Đã xác nhận</div><div class="kpi-value" id="kpi-confirmed">-</div></div>
+        <div class="kpi-card"><div class="kpi-icon">💰</div><div class="kpi-label">Doanh thu ước tính</div><div class="kpi-value" id="kpi-revenue">-</div><div class="kpi-sub" id="kpi-revenue-sub"></div></div>
+      </div>
+      <div class="table-wrap">
+        <div class="table-top"><h3>Đặt phòng gần đây</h3></div>
+        <div id="recent-bookings-table"></div>
+      </div>
+    </div>
+
+    <!-- SPACES MANAGEMENT -->
+    <div class="admin-page" id="page-spaces">
+      <div class="admin-header" style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div><h2>🏢 Quản lý không gian</h2><p>Thêm, sửa, xóa không gian làm việc</p></div>
+        <button class="btn btn-primary" onclick="openSpaceModal()">+ Thêm không gian</button>
+      </div>
+      <div class="table-wrap">
+        <div id="spaces-table"></div>
+      </div>
+    </div>
+
+    <!-- BOOKINGS MANAGEMENT -->
+    <div class="admin-page" id="page-bookings">
+      <div class="admin-header">
+        <h2>📅 Quản lý đặt phòng</h2>
+        <p>Tất cả lịch đặt trong hệ thống</p>
+      </div>
+      <div class="table-wrap">
+        <div class="table-top">
+          <h3>Danh sách đặt phòng</h3>
+          <input type="text" id="booking-search" placeholder="Tìm theo email..." class="form-control" style="width:220px;padding:6px 10px" oninput="filterBookings(this.value)">
+        </div>
+        <div id="bookings-table"></div>
+      </div>
+    </div>
+
+    <!-- USERS MANAGEMENT -->
+    <div class="admin-page" id="page-users">
+      <div class="admin-header">
+        <h2>👥 Quản lý tài khoản</h2>
+        <p>Quản lý tài khoản khách hàng và admin</p>
+      </div>
+      <div class="table-wrap">
+        <div class="table-top">
+          <h3>Danh sách tài khoản</h3>
+          <input type="text" id="user-search" placeholder="Tìm theo email hoặc tên..." class="form-control" style="width:220px;padding:6px 10px" oninput="filterUsers(this.value)">
+        </div>
+        <div id="users-table"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- SPACE MODAL -->
+<div class="modal-overlay" id="space-modal" onclick="if(event.target===this)closeSpaceModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="space-modal-title">Thêm không gian mới</h3>
+      <button class="modal-close" onclick="closeSpaceModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="space-form" onsubmit="submitSpaceForm(event)">
+        <input type="hidden" id="space-id">
+        <div class="form-row">
+          <div class="form-group"><label>Tên không gian <span>*</span></label><input type="text" class="form-control" id="space-name" required></div>
+          <div class="form-group"><label>Địa chỉ <span>*</span></label><input type="text" class="form-control" id="space-location" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Giá theo giờ (VNĐ) <span>*</span></label><input type="number" class="form-control" id="space-price-hour" required min="1000"></div>
+          <div class="form-group"><label>Giá cả ngày (VNĐ)</label><input type="number" class="form-control" id="space-price-day" min="1000"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Sức chứa (người) <span>*</span></label><input type="number" class="form-control" id="space-capacity" required min="1"></div>
+          <div class="form-group"><label>Đánh giá (0-5)</label><input type="number" class="form-control" id="space-rating" min="0" max="5" step="0.1"></div>
+        </div>
+        <div class="form-group">
+          <label>Số lượng phòng mặc định <span>*</span></label>
+          <input type="number" class="form-control" id="space-room-count" required min="1" value="1">
+        </div>
+        <div class="form-group" id="space-rooms-group" style="display:none">
+          <label>Số lượng từng loại phòng</label>
+          <div id="space-rooms-list"></div>
+        </div>
+        <div class="form-group"><label>URL Ảnh</label><input type="url" class="form-control" id="space-image" placeholder="https://..."></div>
+        <div class="form-group"><label>Mô tả</label><textarea class="form-control" id="space-desc" rows="2"></textarea></div>
+        <div class="form-group"><label>Tiện ích (phân cách bằng dấu phẩy)</label><input type="text" class="form-control" id="space-amenities" placeholder="WiFi, Máy chiếu, Điều hòa"></div>
+        <div style="display:flex;gap:0.75rem;justify-content:flex-end;margin-top:1rem">
+          <button type="button" class="btn btn-ghost" onclick="closeSpaceModal()">Hủy</button>
+          <button type="submit" class="btn btn-primary" id="space-submit-btn">Lưu không gian</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- USER MODAL -->
+<div class="modal-overlay" id="user-modal" onclick="if(event.target===this)closeUserModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="user-modal-title">Chỉnh sửa tài khoản</h3>
+      <button class="modal-close" onclick="closeUserModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="user-form" onsubmit="submitUserForm(event)">
+        <input type="hidden" id="user-id">
+        <div class="form-row">
+          <div class="form-group"><label>Tên <span>*</span></label><input type="text" class="form-control" id="user-name" required></div>
+          <div class="form-group"><label>Email <span>*</span></label><input type="email" class="form-control" id="user-email" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Số điện thoại</label><input type="text" class="form-control" id="user-phone"></div>
+          <div class="form-group"><label>Vai trò <span>*</span></label>
+            <select class="form-control" id="user-role" required>
+              <option value="user">Khách hàng</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:0.75rem;justify-content:flex-end;margin-top:1rem">
+          <button type="button" class="btn btn-ghost" onclick="closeUserModal()">Hủy</button>
+          <button type="submit" class="btn btn-primary" id="user-submit-btn">Lưu thay đổi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+<script src="js/utils.js"></script>
+<script src="js/api.js"></script>
+<script>
+let allBookings = [];
+let editingRooms = [];
+
+// ---- Admin Auth Guard ----
+document.addEventListener('DOMContentLoaded', () => {
+  const user = auth.getUser();
+  if (!user || user.role !== 'admin') {
+    alert('Bạn không có quyền truy cập trang này. Vui lòng đăng nhập với tài khoản admin.');
+    window.location.href = 'index.html'; return;
+  }
+  document.getElementById('nav-user-info').innerHTML = `<div class="nav-avatar">${user.name[0]}</div><span style="font-size:0.88rem">${user.name}</span>`;
+  loadDashboard();
+});
+
+function showAdminPage(name, el) {
+  document.querySelectorAll('.admin-page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+  if (el) el.classList.add('active');
+  if (name === 'dashboard') loadDashboard();
+  if (name === 'spaces') loadSpacesAdmin();
+  if (name === 'bookings') loadBookingsAdmin();
+  if (name === 'users') loadUsersAdmin();
+}
+
+// ---- DASHBOARD ----
+async function loadDashboard() {
+  const [spacesRes, bookingsRes] = await Promise.all([api.getSpaces(), api.getBookings()]);
+  const spaces = (spacesRes.data || []).map(normalizeSpace);
+  const bookings = bookingsRes.data || [];
+  const confirmed = bookings.filter(b => b.status === 'confirmed');
+  const revenue = confirmed.reduce((sum, b) => sum + (b.totalPrice || 0), 0);
+  document.getElementById('kpi-spaces').textContent = spaces.length;
+  document.getElementById('kpi-bookings').textContent = bookings.length;
+  document.getElementById('kpi-confirmed').textContent = confirmed.length;
+  document.getElementById('kpi-revenue').textContent = formatVND(revenue);
+  // Recent bookings table
+  const recent = bookings.slice(0, 8);
+  document.getElementById('recent-bookings-table').innerHTML = recent.length ? `
+    <table><thead><tr><th>Mã đặt</th><th>Khách hàng</th><th>Không gian</th><th>Ngày</th><th>Giờ</th><th>Tiền</th><th>Trạng thái</th></tr></thead>
+    <tbody>${recent.map(b => `<tr>
+      <td style="font-family:monospace;font-size:0.8rem">${b.id}</td>
+      <td><strong>${b.userName}</strong><br><span style="font-size:0.78rem;color:var(--gray)">${b.email}</span></td>
+      <td>${b.spaceName}</td>
+      <td>${formatDate(b.date)}</td>
+      <td style="font-size:0.82rem">${b.timeSlot === 'fullday' ? 'Cả ngày' : b.timeSlot}</td>
+      <td style="font-weight:600;color:var(--brand)">${formatVND(b.totalPrice)}</td>
+      <td><span class="status-badge status-${b.status}">${b.status === 'confirmed' ? 'Đã xác nhận' : b.status === 'cancelled' ? 'Đã hủy' : 'Chờ xử lý'}</span></td>
+    </tr>`).join('')}</tbody></table>` : '<div class="empty-state" style="padding:2rem"><div class="icon">📭</div><p>Chưa có đặt phòng nào</p></div>';
+}
+
+// ---- SPACES ADMIN ----
+async function loadSpacesAdmin() {
+  const res = await api.getSpaces();
+  const spaces = (res.data || []).map(normalizeSpace);
+  document.getElementById('spaces-table').innerHTML = spaces.length ? `
+    <table><thead><tr><th>Không gian</th><th>Địa chỉ</th><th>Giá/giờ</th><th>Sức chứa</th><th>Phòng trống</th><th>Đánh giá</th><th>Thao tác</th></tr></thead>
+    <tbody>${spaces.map(s => `<tr>
+      <td><strong>${escapeHtml(s.name)}</strong></td>
+      <td style="font-size:0.82rem;color:var(--gray)">${escapeHtml(s.location)}</td>
+      <td style="font-weight:600;color:var(--brand)">${formatVND(s.pricePerHour)}</td>
+      <td>${s.capacity} người</td>
+      <td>${s.rooms.reduce((sum, r) => sum + (Number(r.availableRooms) || 0), 0)} / ${s.rooms.reduce((sum, r) => sum + (Number(r.totalRooms) || 0), 0)}</td>
+      <td>⭐ ${s.rating} (${s.reviews})</td>
+      <td style="display:flex;gap:6px">
+        <button class="btn btn-ghost btn-sm" onclick="openSpaceModal('${s.id}')">✏️ Sửa</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteSpace('${s.id}','${s.name}')">🗑️</button>
+      </td>
+    </tr>`).join('')}</tbody></table>` : '<div class="empty-state" style="padding:2rem"><p>Chưa có không gian nào</p></div>';
+}
+
+let editingSpaceId = null;
+function openSpaceModal(id = null) {
+  editingSpaceId = id;
+  document.getElementById('space-modal-title').textContent = id ? 'Chỉnh sửa không gian' : 'Thêm không gian mới';
+  document.getElementById('space-form').reset();
+  document.getElementById('space-room-count').value = 1;
+  renderRoomInventory([]);
+  if (id) {
+    api.getSpace(id).then(res => {
+      if (!res.success) return;
+      const s = normalizeSpace(res.data);
+      document.getElementById('space-name').value = s.name;
+      document.getElementById('space-location').value = s.location;
+      document.getElementById('space-price-hour').value = s.pricePerHour;
+      document.getElementById('space-price-day').value = s.pricePerDay;
+      document.getElementById('space-capacity').value = s.capacity;
+      document.getElementById('space-rating').value = s.rating;
+      document.getElementById('space-image').value = s.image || '';
+      document.getElementById('space-desc').value = s.description || '';
+      document.getElementById('space-amenities').value = (s.amenities || []).join(', ');
+      renderRoomInventory(s.rooms || []);
+    });
+  }
+  document.getElementById('space-modal').classList.add('open');
+}
+function closeSpaceModal() { document.getElementById('space-modal').classList.remove('open'); editingSpaceId = null; editingRooms = []; }
+
+function renderRoomInventory(rooms) {
+  editingRooms = rooms || [];
+  const group = document.getElementById('space-rooms-group');
+  const list = document.getElementById('space-rooms-list');
+
+  if (!editingRooms.length) {
+    group.style.display = 'none';
+    list.innerHTML = '';
+    return;
+  }
+
+  group.style.display = 'block';
+  list.innerHTML = editingRooms.map((room, index) => `
+    <div class="room-admin-item">
+      <div class="room-admin-preview">
+        <img src="${room.image || document.getElementById('space-image').value || 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=300&q=80'}"
+             alt="${escapeHtml(room.name)}" onerror="this.src='https://images.unsplash.com/photo-1497366216548-37526070297c?w=300&q=80'">
+      </div>
+      <div class="room-admin-fields">
+        <div class="form-row" style="margin-bottom:0.5rem">
+          <div class="form-group" style="margin:0">
+            <label>${escapeHtml(room.name)} (${room.capacity} người)</label>
+            <input type="number" class="form-control room-total-input" data-index="${index}" min="1"
+                   value="${room.totalRooms || room.availableRooms || 1}">
+          </div>
+          <div class="form-group" style="margin:0">
+            <label>URL ảnh phòng</label>
+            <input type="url" class="form-control room-image-input" data-index="${index}"
+                   value="${escapeHtml(room.image || '')}" placeholder="https://...">
+          </div>
+        </div>
+        <input type="file" class="room-image-file" data-index="${index}" accept="image/*">
+        <div class="form-group" style="margin-top:0.5rem">
+          <label>Ảnh chi tiết phòng (tối đa 4 ảnh)</label>
+          <div class="room-image-grid">
+            ${[0, 1, 2, 3].map(imgIndex => `
+              <div>
+                <input type="url" class="form-control room-gallery-url" data-index="${index}" data-image-index="${imgIndex}"
+                       value="${escapeHtml((room.images || [])[imgIndex] || (imgIndex === 0 ? room.image || '' : ''))}"
+                       placeholder="URL ảnh ${imgIndex + 1}">
+                <input type="file" class="room-gallery-file" data-index="${index}" data-image-index="${imgIndex}" accept="image/*">
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:0.5rem">
+          <label>Trải nghiệm phòng</label>
+          <textarea class="form-control room-experience-input" data-index="${index}" rows="2"
+                    placeholder="Ví dụ: Không gian yên tĩnh, ánh sáng tự nhiên, phù hợp họp nhóm...">${escapeHtml(room.experience || '')}</textarea>
+        </div>
+        <div class="form-group" style="margin-top:0.5rem">
+          <label>Đánh giá khách hàng cũ (mỗi dòng là một đánh giá)</label>
+          <textarea class="form-control room-reviews-input" data-index="${index}" rows="2"
+                    placeholder="Không gian sạch, wifi ổn định, phòng họp riêng tư...">${escapeHtml((room.guestReviews || []).join('\n'))}</textarea>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function fileToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function collectRoomInventory() {
+  if (!editingSpaceId || !editingRooms.length) return undefined;
+  return Promise.all(editingRooms.map(async (room, index) => {
+    const file = document.querySelector(`.room-image-file[data-index="${index}"]`)?.files?.[0];
+    const imageFromFile = file ? await fileToDataUrl(file) : '';
+    const imageFromUrl = document.querySelector(`.room-image-input[data-index="${index}"]`)?.value.trim();
+    const imageSlots = await Promise.all([0, 1, 2, 3].map(async imgIndex => {
+      const galleryFile = document.querySelector(`.room-gallery-file[data-index="${index}"][data-image-index="${imgIndex}"]`)?.files?.[0];
+      const galleryFileUrl = galleryFile ? await fileToDataUrl(galleryFile) : '';
+      const galleryUrl = document.querySelector(`.room-gallery-url[data-index="${index}"][data-image-index="${imgIndex}"]`)?.value.trim();
+      return galleryFileUrl || galleryUrl || '';
+    }));
+    const mainImage = imageFromFile || imageFromUrl || room.image || imageSlots.find(Boolean) || '';
+    const images = [mainImage, ...imageSlots].filter(Boolean).filter((value, i, arr) => arr.indexOf(value) === i).slice(0, 4);
+    const guestReviews = (document.querySelector(`.room-reviews-input[data-index="${index}"]`)?.value || '')
+      .split('\n')
+      .map(review => review.trim())
+      .filter(Boolean)
+      .slice(0, 6);
+
+    return {
+      ...room,
+      totalRooms: document.querySelector(`.room-total-input[data-index="${index}"]`)?.value || room.totalRooms || 1,
+      image: mainImage,
+      images,
+      experience: document.querySelector(`.room-experience-input[data-index="${index}"]`)?.value.trim() || '',
+      guestReviews
+    };
+  }));
+}
+
+async function submitSpaceForm(e) {
+  e.preventDefault();
+  const btn = document.getElementById('space-submit-btn');
+  btn.disabled = true; btn.textContent = 'Đang lưu...';
+  const data = {
+    name: document.getElementById('space-name').value.trim(),
+    location: document.getElementById('space-location').value.trim(),
+    pricePerHour: document.getElementById('space-price-hour').value,
+    pricePerDay: document.getElementById('space-price-day').value,
+    capacity: document.getElementById('space-capacity').value,
+    roomCount: document.getElementById('space-room-count').value,
+    rating: document.getElementById('space-rating').value || 0,
+    image: document.getElementById('space-image').value.trim(),
+    description: document.getElementById('space-desc').value.trim(),
+    amenities: document.getElementById('space-amenities').value.split(',').map(a => a.trim()).filter(Boolean)
+  };
+  const rooms = await collectRoomInventory();
+  if (rooms) data.rooms = rooms;
+  const res = editingSpaceId ? await api.updateSpace(editingSpaceId, data) : await api.createSpace(data);
+  if (res.success) { showToast('Thành công!', res.message); closeSpaceModal(); loadSpacesAdmin(); }
+  else showToast('Lỗi', res.message, 'error');
+  btn.disabled = false; btn.textContent = 'Lưu không gian';
+}
+
+async function deleteSpace(id, name) {
+  if (!confirm(`Xóa không gian "${name}"? Hành động này không thể hoàn tác.`)) return;
+  const res = await api.deleteSpace(id);
+  if (res.success) { showToast('Đã xóa', res.message); loadSpacesAdmin(); }
+  else showToast('Lỗi', res.message, 'error');
+}
+
+// ---- BOOKINGS ADMIN ----
+async function loadBookingsAdmin() {
+  const res = await api.getBookings();
+  allBookings = res.data || [];
+  renderBookingsTable(allBookings);
+}
+
+function filterBookings(query) {
+  const filtered = allBookings.filter(b =>
+    b.email.includes(query) || b.userName.toLowerCase().includes(query.toLowerCase()) || b.id.includes(query)
+  );
+  renderBookingsTable(filtered);
+}
+
+function renderBookingsTable(bookings) {
+  const statusLabels = { confirmed: 'Đã xác nhận', cancelled: 'Đã hủy', pending: 'Chờ xử lý' };
+  document.getElementById('bookings-table').innerHTML = bookings.length ? `
+    <table><thead><tr><th>Mã đặt</th><th>Khách hàng</th><th>Không gian</th><th>Ngày</th><th>Giờ</th><th>Tiền</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+    <tbody>${bookings.map(b => `<tr>
+      <td style="font-family:monospace;font-size:0.8rem">${b.id}</td>
+      <td><strong>${b.userName}</strong><br><span style="font-size:0.78rem;color:var(--gray)">${b.email}<br>${b.phone}</span></td>
+      <td style="font-size:0.88rem">${b.spaceName}</td>
+      <td style="font-size:0.82rem">${formatDate(b.date)}</td>
+      <td style="font-size:0.82rem">${b.timeSlot === 'fullday' ? 'Cả ngày' : b.timeSlot}</td>
+      <td style="font-weight:700;color:var(--brand)">${formatVND(b.totalPrice)}</td>
+      <td><span class="status-badge status-${b.status}">${statusLabels[b.status] || b.status}</span></td>
+      <td style="display:flex;gap:6px">
+        ${b.status === 'confirmed' ? `<button class="btn btn-ghost btn-sm" onclick="adminCancelBooking('${b.id}')">Hủy</button>` : ''}
+        <button class="btn btn-danger btn-sm" onclick="adminDeleteBooking('${b.id}')">🗑️</button>
+      </td>
+    </tr>`).join('')}</tbody></table>` :
+    '<div class="empty-state" style="padding:2rem"><div class="icon">📭</div><p>Không có kết quả</p></div>';
+}
+
+async function adminCancelBooking(id) {
+  if (!confirm('Hủy booking này?')) return;
+  const res = await api.cancelBooking(id);
+  if (res.success) { showToast('Đã hủy', res.message); loadBookingsAdmin(); }
+  else showToast('Lỗi', res.message, 'error');
+}
+
+async function adminDeleteBooking(id) {
+  if (!confirm('Xóa booking này vĩnh viễn?')) return;
+  const res = await api.deleteBooking(id);
+  if (res.success) { showToast('Đã xóa', res.message); loadBookingsAdmin(); }
+  else showToast('Lỗi', res.message, 'error');
+}
+
+// ---- USERS ADMIN ----
+let allUsers = [];
+async function loadUsersAdmin() {
+  const res = await api.getUsers();
+  if (res.success) {
+    allUsers = res.data || [];
+    renderUsersTable(allUsers);
+  } else {
+    showToast('Lỗi', res.message, 'error');
+  }
+}
+
+function filterUsers(query) {
+  const filtered = allUsers.filter(u =>
+    u.email.includes(query) || u.name.toLowerCase().includes(query.toLowerCase()) || u.id.includes(query)
+  );
+  renderUsersTable(filtered);
+}
+
+function renderUsersTable(users) {
+  document.getElementById('users-table').innerHTML = users.length ? `
+    <table><thead><tr><th>ID</th><th>Tên</th><th>Email</th><th>SĐT</th><th>Vai trò</th><th>Ngày tạo</th><th>Thao tác</th></tr></thead>
+    <tbody>${users.map(u => `<tr>
+      <td style="font-family:monospace;font-size:0.8rem">${u.id}</td>
+      <td><strong>${escapeHtml(u.name)}</strong></td>
+      <td style="font-size:0.88rem">${escapeHtml(u.email)}</td>
+      <td style="font-size:0.82rem">${u.phone || '-'}</td>
+      <td><span class="status-badge ${u.role === 'admin' ? 'status-confirmed' : 'status-pending'}">${u.role === 'admin' ? 'Admin' : 'Khách hàng'}</span></td>
+      <td style="font-size:0.82rem">${formatDate(u.createdAt)}</td>
+      <td style="display:flex;gap:6px">
+        <button class="btn btn-ghost btn-sm" onclick="openUserModal('${u.id}')">✏️ Sửa</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteUser('${u.id}','${u.name}')" ${u.role === 'admin' && users.filter(x => x.role === 'admin').length <= 1 ? 'disabled' : ''}>🗑️</button>
+      </td>
+    </tr>`).join('')}</tbody></table>` :
+    '<div class="empty-state" style="padding:2rem"><div class="icon">👥</div><p>Không có tài khoản nào</p></div>';
+}
+
+let editingUserId = null;
+function openUserModal(id) {
+  editingUserId = id;
+  document.getElementById('user-modal-title').textContent = 'Chỉnh sửa tài khoản';
+  document.getElementById('user-form').reset();
+  const user = allUsers.find(u => u.id === id);
+  if (user) {
+    document.getElementById('user-name').value = user.name;
+    document.getElementById('user-email').value = user.email;
+    document.getElementById('user-phone').value = user.phone || '';
+    document.getElementById('user-role').value = user.role;
+  }
+  document.getElementById('user-modal').classList.add('open');
+}
+function closeUserModal() { document.getElementById('user-modal').classList.remove('open'); editingUserId = null; }
+
+async function submitUserForm(e) {
+  e.preventDefault();
+  const btn = document.getElementById('user-submit-btn');
+  btn.disabled = true; btn.textContent = 'Đang lưu...';
+  const data = {
+    name: document.getElementById('user-name').value.trim(),
+    email: document.getElementById('user-email').value.trim(),
+    phone: document.getElementById('user-phone').value.trim(),
+    role: document.getElementById('user-role').value
+  };
+  const res = await api.updateUser(editingUserId, data);
+  if (res.success) { showToast('Thành công!', res.message); closeUserModal(); loadUsersAdmin(); }
+  else showToast('Lỗi', res.message, 'error');
+  btn.disabled = false; btn.textContent = 'Lưu thay đổi';
+}
+
+async function deleteUser(id, name) {
+  if (!confirm(`Xóa tài khoản "${name}"? Hành động này không thể hoàn tác.`)) return;
+  const res = await api.deleteUser(id);
+  if (res.success) { showToast('Đã xóa', res.message); loadUsersAdmin(); }
+  else showToast('Lỗi', res.message, 'error');
+}
+</script>
+</body>
+</html>
